@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal Training Scenarios — Professor Egghead</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f3; color: #1a1a18; line-height: 1.6; }
+  .page { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .page-header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid #ddd; }
+  .page-header h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .page-header p { font-size: 14px; color: #666; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tab { padding: 7px 16px; font-size: 13px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: #555; cursor: pointer; transition: all 0.15s; }
+  .tab:hover { background: #f0f0ee; color: #222; }
+  .tab.active { background: #e8f0fb; color: #1a56c4; border-color: transparent; font-weight: 500; }
+  .diff-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .easy { background: #eaf3de; color: #3b6d11; }
+  .medium { background: #faeeda; color: #854f0b; }
+  .hard { background: #fcebeb; color: #a32d2d; }
+  .card { background: #fff; border: 1px solid #e0e0dc; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #999; margin-bottom: 8px; }
+  .scenario-title { font-size: 17px; font-weight: 600; color: #1a1a18; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 1px solid #ddd; color: #666; background: #fafafa; }
+  .brief-text { font-size: 14px; color: #222; line-height: 1.7; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 7px 10px; border-bottom: 1px solid #ddd; color: #666; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid #f0f0ee; color: #222; }
+  .total-line { font-size: 15px; font-weight: 600; color: #1a1a18; margin-top: 10px; }
+  .note { font-size: 13px; color: #555; background: #f7f7f5; border-radius: 8px; padding: 10px 14px; margin-top: 8px; line-height: 1.65; }
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; }
+  .progress { font-size: 12px; color: #999; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <h1>Proposal Training Scenarios</h1>
+    <p>Professor Egghead Science Academy &mdash; Sales training. Work through each scenario and build a full proposal before revealing the answer key.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="progress" id="progress"></div>
+  <div id="panels"></div>
+</div>
+
+<script>
+const scenarios = [
+  {
+    id: 1,
+    title: "Scenario 1 — Simple single-site",
+    difficulty: "easy",
+    tags: ["2 groups", "Fixed days", "Date range"],
+    brief: "Lincoln Elementary reaches out. They have 40 students in their K-3 after-school program. They are available Monday through Thursday and want to start the week of May 5th and run for 8 weeks. They want a program for each group once per week. Their after-school hours are 2:30–4:30 PM. What do you propose and what does it cost?",
+    groups: [
+      { name: "TK-K (approx. 22 kids)", program: "Science", schedule: "Monday 2:30–3:30 PM" },
+      { name: "1st–2nd (approx. 18 kids)", program: "Science", schedule: "Tuesday 2:30–3:30 PM" }
+    ],
+    rationale: "40 kids → 2 groups of 20. Both groups are TK-2, so Science is the right program for all. Schedule on different days so one teacher covers both. 8 weeks × 2 sessions/week = 16 total sessions.",
+    pricing: "2 groups × 8 weeks × $380/hr = $6,080",
+    total: "$6,080",
+    note: "One teacher can cover both groups since they're on different days. No Robotics needed for this age range. Engineering is possible but Science is the stronger fit for K-2.",
+    curveball: null
+  },
+  {
+    id: 2,
+    title: "Scenario 2 — Multi-grade, day constraints",
+    difficulty: "easy",
+    tags: ["3 groups", "Limited days", "Date range"],
+    brief: "Riverside Elementary has 60 kids in grades TK–5. They are only available Monday, Wednesday, and Friday. They want to start the week of April 14th and run for 10 weeks. Each group should meet once per week. After-school is 3:00–5:00 PM. What do you propose?",
+    groups: [
+      { name: "TK-K (approx. 22 kids)", program: "Science", schedule: "Monday 3:00–4:00 PM" },
+      { name: "1st–2nd (approx. 20 kids)", program: "Science", schedule: "Wednesday 3:00–4:00 PM" },
+      { name: "3rd–5th (approx. 18 kids)", program: "Engineering", schedule: "Friday 3:00–4:00 PM" }
+    ],
+    rationale: "60 kids → 3 groups of 20. Younger grades get Science, older grades get Engineering (per differentiation preference). One group per day uses exactly M/W/F. One teacher can cover all 3 groups across the week.",
+    pricing: "3 groups × 10 weeks × $380/hr = $11,400",
+    total: "$11,400",
+    note: "Robotics could replace Engineering for 3rd–5th but is not needed here. One teacher handles all three groups since no days overlap.",
+    curveball: null
+  },
+  {
+    id: 3,
+    title: "Scenario 3 — Back-to-back scheduling",
+    difficulty: "medium",
+    tags: ["4 groups", "Back-to-back", "Date range"],
+    brief: "Sunnyside Elementary has 80 kids in their K–5 program. They want programs Mon–Thu starting the week of March 10th for 12 weeks. They'd like programs for all groups twice per week if possible. After-school hours are 2:30–4:30 PM. Budget isn't mentioned — propose what's right.",
+    groups: [
+      { name: "TK-K (20 kids)", program: "Science", schedule: "Mon 2:30–3:30 + Wed 2:30–3:30" },
+      { name: "1st grade (20 kids)", program: "Science", schedule: "Mon 3:30–4:30 + Wed 3:30–4:30" },
+      { name: "2nd–3rd (20 kids)", program: "Engineering", schedule: "Tue 2:30–3:30 + Thu 2:30–3:30" },
+      { name: "4th–5th (20 kids)", program: "Engineering", schedule: "Tue 3:30–4:30 + Thu 3:30–4:30" }
+    ],
+    rationale: "80 kids → 4 groups of 20. Back-to-back scheduling on Mon/Wed and Tue/Thu means only 2 teachers needed total. Each group gets 2 sessions/week. Younger groups get Science, older get Engineering. Robotics could be added as a 3rd weekly session for 3rd–5th but wasn't requested.",
+    pricing: "4 groups × 2 sessions/week × 12 weeks × $380/hr = $36,480",
+    total: "$36,480",
+    note: "Two teachers are needed — one for Mon/Wed, one for Tue/Thu. Back-to-back slots keep costs efficient. If the client wants variety, Robotics could replace one Engineering slot for 3rd–5th.",
+    curveball: null
+  },
+  {
+    id: 4,
+    title: "Scenario 4 — Budget reverse-engineer",
+    difficulty: "medium",
+    tags: ["Budget-based", "3 groups", "Maximize fit"],
+    brief: "Franklin K-8 School has a budget of $18,000 for the semester. They have 60 kids across grades K-8 split roughly into elementary (K-5, ~40 kids) and middle school (6-8, ~20 kids). They have Mon–Thu available and want to start the week of September 8th. Help them use their budget well.",
+    groups: [
+      { name: "K-2 (20 kids)", program: "Science", schedule: "Monday 3:00–4:00 PM" },
+      { name: "3rd–5th (20 kids)", program: "Engineering", schedule: "Wednesday 3:00–4:00 PM" },
+      { name: "6th–8th (20 kids)", program: "Robotics", schedule: "Thursday 3:00–4:00 PM" }
+    ],
+    rationale: "3 groups × $380/hr = $1,140/week. $18,000 ÷ $1,140 = ~15.7 weeks → propose 15 weeks. One teacher covers all 3 groups (no same-day overlap). Each group gets the age-appropriate program. Robotics is appropriate for 6th–8th.",
+    pricing: "3 groups × 15 weeks × $380/hr = $17,100 (within budget, $900 buffer)",
+    total: "$17,100 — 15 weeks",
+    note: "You could squeeze 16 weeks for $18,240 which slightly exceeds budget — offer 15 weeks and note you can extend to a 16th week if budget allows. Don't oversell past the stated number.",
+    curveball: null
+  },
+  {
+    id: 5,
+    title: "Scenario 5 — Mixed signals & odd enrollment",
+    difficulty: "hard",
+    tags: ["Curveball", "Uneven groups", "Age restrictions"],
+    brief: "Westwood Academy contacts you. They say they have \"about 90 kids\" in after-school, grades 2–8. They want to run programs Tuesday and Thursday only. They mention they'd love Robotics for everyone. They have a budget of $25,000 and want to start the week of October 6th. What do you propose — and what do you push back on?",
+    groups: [
+      { name: "2nd–3rd (approx. 20 kids)", program: "Engineering (not Robotics — below grade threshold)", schedule: "Tuesday 3:00–4:00 PM" },
+      { name: "4th–5th (approx. 25 kids → 2 groups)", program: "Engineering + Robotics", schedule: "Tue 3:00–4:00 + Thu 3:00–4:00" },
+      { name: "6th–8th (approx. 45 kids → 2 groups)", program: "Robotics", schedule: "Tue 4:00–5:00 + Thu 4:00–5:00" }
+    ],
+    rationale: "90 kids → not clean 20s. Typical split: 2nd-3rd ~20, 4th-5th ~25 (2 groups), 6th-8th ~45 (2 groups) = 5 groups total. Push back: Robotics isn't appropriate for 2nd grade (restricted to 3rd+). 2nd-3rd should get Engineering. Only Tue/Thu available — use back-to-back to run multiple groups per day. 5 groups × $380 = $1,900/week. $25,000 ÷ $1,900 = ~13.1 weeks → propose 13 weeks.",
+    pricing: "5 groups × 13 weeks × $380/hr = $24,700",
+    total: "$24,700 — 13 weeks",
+    note: "Key pushback: Robotics isn't appropriate for 2nd grade. Gently redirect to Engineering for 2nd-3rd. Also flag that 90 kids doesn't split evenly into groups of 20 — confirm enrollment before finalizing.",
+    curveball: "\"Robotics for everyone\" isn't possible — 2nd graders are below the Robotics grade threshold (3rd grade minimum). The salesperson must catch this and offer a better alternative rather than just saying yes to the client."
+  },
+  {
+    id: 6,
+    title: "Scenario 6 — Full complexity",
+    difficulty: "hard",
+    tags: ["Budget", "Multi-site", "6+ groups", "Curveball"],
+    brief: "Maple Grove Unified reaches out about their after-school program across TWO sites: Maple Grove Elementary (grades TK-5, ~120 kids) and Maple Grove Middle (grades 6-8, ~60 kids). They want all kids to get 2 programs per week. Available days at Elementary: Mon/Tue/Wed. Available days at Middle: Tue/Wed/Thu. Budget is $60,000. Start date: week of January 12th. Note: they mention the middle school \"already has a Science club so please don't duplicate that.\"",
+    groups: [
+      { name: "Elementary: TK-1 — Group A (20 kids)", program: "Science", schedule: "Monday 2:30–3:30 PM" },
+      { name: "Elementary: TK-1 — Group B (20 kids)", program: "Science", schedule: "Monday 3:30–4:30 PM" },
+      { name: "Elementary: 2nd-3rd — Group A (20 kids)", program: "Science", schedule: "Tuesday 2:30–3:30 PM" },
+      { name: "Elementary: 2nd-3rd — Group B (20 kids)", program: "Engineering", schedule: "Tuesday 3:30–4:30 PM" },
+      { name: "Elementary: 4th-5th — Group A (20 kids)", program: "Engineering", schedule: "Wednesday 2:30–3:30 PM" },
+      { name: "Elementary: 4th-5th — Group B (20 kids)", program: "Engineering", schedule: "Wednesday 3:30–4:30 PM" },
+      { name: "Middle: 6th-8th — Group A (20 kids)", program: "Robotics", schedule: "Tuesday 3:00–4:00 PM" },
+      { name: "Middle: 6th-8th — Group B (20 kids)", program: "Robotics", schedule: "Wednesday 3:00–4:00 PM" },
+      { name: "Middle: 6th-8th — Group C (20 kids)", program: "Engineering", schedule: "Thursday 3:00–4:00 PM" }
+    ],
+    rationale: "Elementary: 120 kids → 6 groups of 20, each getting 2 sessions/week via back-to-back scheduling across M/T/W. Middle: 60 kids → 3 groups of 20, using Robotics + Engineering (no Science per client request). Total: 9 groups × 1 session each = 9 sessions/week × $380 = $3,420/week for single-session. For 2 sessions/week per group: 18 sessions × $380 = $6,840/week. $60,000 ÷ $6,840 ≈ 8.7 weeks → 8 weeks at full programming. Alternative: 1 session/week per group = $3,420/week → ~17 weeks.",
+    pricing: "9 groups × 2 sessions × 8 weeks × $380 = $54,720 (or 9 groups × 1 session × 17 weeks × $380 = $58,140)",
+    total: "$54,720 at full programming (8 weeks), or $58,140 at 1 session/week (17 weeks) — present both options",
+    note: "Salesperson should proactively flag that 8 weeks feels short for a semester and offer the restructured 17-week option. They should also confirm whether the client wants variety (mixing Science/Engineering/Robotics per group) or consistency.",
+    curveball: "The client says \"don't duplicate Science\" at the middle school. A common mistake is applying the same program template to both sites without catching this. No Science at Maple Grove Middle — Engineering and Robotics only."
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+const progressEl = document.getElementById('progress');
+let revealed = new Set();
+
+function updateProgress() {
+  progressEl.textContent = `${revealed.size} of ${scenarios.length} answer keys revealed`;
+}
+
+scenarios.forEach((s, i) => {
+  const tab = document.createElement('button');
+  tab.className = 'tab' + (i === 0 ? ' active' : '');
+  tab.textContent = `#${s.id} — ${s.difficulty.charAt(0).toUpperCase() + s.difficulty.slice(1)}`;
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + s.id).classList.add('active');
+  };
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'scenario-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + s.id;
+
+  const badge = s.difficulty === 'easy' ? 'easy' : s.difficulty === 'medium' ? 'medium' : 'hard';
+
+  panel.innerHTML = `
+    <div class="card">
+      <div style="display:flex;align-items:center;margin-bottom:10px;">
+        <span class="scenario-title">${s.title}</span>
+        <span class="diff-badge ${badge}">${s.difficulty}</span>
+      </div>
+      <div class="meta">${s.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      <div class="card-label">Client brief</div>
+      <p class="brief-text">${s.brief}</p>
+      <div class="note" style="margin-top:1rem;font-size:13px;color:#888;background:#f7f7f5;border-radius:8px;padding:10px 14px;">Answer key is available separately as a PDF for the instructor.</div>
+    </div>
+  `;
+  panelsEl.appendChild(panel);
+});
+
+updateProgress();
+
+</script>
+</body>
+</html>
